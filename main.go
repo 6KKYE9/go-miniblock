@@ -4,6 +4,7 @@ import (
 	"flag"
 	"log"
 	"net/http"
+	"time"
 )
 
 func main() {
@@ -15,5 +16,6 @@ func main() {
 	bc.Register(http.DefaultServeMux)
 
 	log.Printf("miniblock 启动 %s，PoW 难度 %d", *addr, *difficulty)
-	log.Fatal(http.ListenAndServe(*addr, nil))
+	srv := &http.Server{Addr: *addr, ReadHeaderTimeout: 10 * time.Second}
+	log.Fatal(srv.ListenAndServe())
 }
